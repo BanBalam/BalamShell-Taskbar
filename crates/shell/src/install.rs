@@ -129,6 +129,7 @@ pub fn uninstall() -> Done {
     let to = home().join("balam-shell.exe");
     call(Call::Quit);
     std::thread::sleep(Duration::from_millis(1500));
+    smooth_platform::notify::restore_banners();
     taskbar::restore();
     if claude_undo().is_ok() {
         // Both were only there to give the status line back.
