@@ -581,3 +581,4 @@ Dynamic Island size = 다이내믹 아일랜드 크기
 Lock position = 위치 고정
 Unlock position = 위치 고정 해제
 Reset position = 기본 위치로 복원
+Drop shadow = 그림자

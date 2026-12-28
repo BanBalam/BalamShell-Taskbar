@@ -39,15 +39,20 @@ pub enum Backdrop {
 
 pub struct GlassStyle {
     pub backdrop: Backdrop,
-    pub shadow: CompositionNineGridBrush,
+    pub shadow: Option<CompositionNineGridBrush>,
     pub shadow_reach: f32,
+    pub frost_blur: f32,
     pub finish: GlassFinish,
 }
 
 impl GlassStyle {
     pub fn new(gfx: &Rc<Gfx>, backdrop: Backdrop, scale: f32, strength: f32, finish: GlassFinish) -> Result<GlassStyle> {
+        let frost_blur = (20.0 * scale).round();
+        if strength <= 0.0 {
+            return Ok(GlassStyle { backdrop, shadow: None, shadow_reach: 0.0, frost_blur, finish });
+        }
         let brutalist = finish == GlassFinish::Brutalist;
-        let (reach, corner) = if brutalist { ((2.0 * scale).round().max(2.0), (18.0 * scale).round()) } else { ((34.0 * scale).round(), (22.0 * scale).round()) };
+        let (reach, corner) = if brutalist { ((2.0 * scale).round().max(2.0), (18.0 * scale).round()) } else { ((24.0 * scale).round(), (22.0 * scale).round()) };
         let inset = reach + corner;
         let n = (inset * 2.0) as u32 + 2;
         let px = if brutalist { hard_shadow_pixels(n, reach, corner) } else { shadow_pixels(n, reach, corner, strength) };
@@ -57,7 +62,7 @@ impl GlassStyle {
         let nine = gfx.compositor.CreateNineGridBrush()?;
         nine.SetInsets(inset)?;
         nine.SetSource(layer.brush())?;
-        Ok(GlassStyle { backdrop, shadow: nine, shadow_reach: reach, finish })
+        Ok(GlassStyle { backdrop, shadow: Some(nine), shadow_reach: reach, frost_blur, finish })
     }
 }
 
@@ -257,7 +262,7 @@ impl Glass {
             let live = matches!(s.backdrop, Backdrop::Live);
             if live {
                 let src = CompositionEffectSourceParameter::Create(h!("below"))?;
-                let brush = c.CreateEffectFactory(&Effect::blur(src.cast::<IGraphicsEffectSource>()?, s.shadow_reach * 0.6))?.CreateBrush()?;
+                let brush = c.CreateEffectFactory(&Effect::blur(src.cast::<IGraphicsEffectSource>()?, s.frost_blur))?.CreateBrush()?;
                 brush.SetSourceParameter(h!("below"), &c.CreateBackdropBrush()?)?;
                 f.SetBrush(&brush)?;
             }
@@ -335,16 +340,21 @@ impl Glass {
             self.sheen.SetIsVisible(false)?;
         }
 
-        self.shadow.SetBrush(&s.shadow)?;
-        let r = s.shadow_reach;
-        let (dx, dy) = if s.finish == GlassFinish::Brutalist {
-            let off = (r * 2.0).max(tokens::BRUTALIST_SHADOW_OFFSET);
-            (off, off)
+        if let Some(shadow) = &s.shadow {
+            self.shadow.SetBrush(shadow)?;
+            self.shadow.SetIsVisible(true)?;
+            let r = s.shadow_reach;
+            let (dx, dy) = if s.finish == GlassFinish::Brutalist {
+                let off = (r * 2.0).max(tokens::BRUTALIST_SHADOW_OFFSET);
+                (off, off)
+            } else {
+                (0.0, (r * 0.14).round())
+            };
+            self.shadow.StartAnimation(h!("Offset"), &expr(&HSTRING::from(format!("Vector3(g.px - g.w * g.ax - {r} + {dx}, g.py - g.h * g.ay - g.top * Min(g.r, g.h / 2) - {r} + {dy}, 0)")))?)?;
+            self.shadow.StartAnimation(h!("Size"), &expr(&HSTRING::from(format!("Vector2(g.w + {}, g.h + g.top * Min(g.r, g.h / 2) + {})", r * 2.0, r * 2.0)))?)
         } else {
-            (0.0, (r * 0.18).round())
-        };
-        self.shadow.StartAnimation(h!("Offset"), &expr(&HSTRING::from(format!("Vector3(g.px - g.w * g.ax - {r} + {dx}, g.py - g.h * g.ay - g.top * Min(g.r, g.h / 2) - {r} + {dy}, 0)")))?)?;
-        self.shadow.StartAnimation(h!("Size"), &expr(&HSTRING::from(format!("Vector2(g.w + {}, g.h + g.top * Min(g.r, g.h / 2) + {})", r * 2.0, r * 2.0)))?)
+            self.shadow.SetIsVisible(false)
+        }
     }
 
     pub fn resize_overlay(&self, w: f32, h: f32) -> Result<()> {

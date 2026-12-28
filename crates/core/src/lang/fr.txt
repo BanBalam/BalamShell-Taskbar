@@ -580,3 +580,4 @@ Dynamic Island size = Taille de l'îlot dynamique
 Lock position = Verrouiller la position
 Unlock position = Déverrouiller la position
 Reset position = Réinitialiser la position
+Drop shadow = Ombre portée

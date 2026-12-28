@@ -582,3 +582,4 @@ Dynamic Island size = Tamaño de la isla dinámica
 Lock position = Fijar posición
 Unlock position = Desbloquear posición
 Reset position = Restaurar posición inicial
+Drop shadow = Sombra

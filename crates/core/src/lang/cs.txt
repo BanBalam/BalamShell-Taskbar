@@ -580,3 +580,4 @@ Dynamic Island size = Velikost dynamického ostrova
 Lock position = Uzamknout pozici
 Unlock position = Odemknout pozici
 Reset position = Obnovit výchozí pozici
+Drop shadow = Vržený stín

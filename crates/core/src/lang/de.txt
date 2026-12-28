@@ -580,3 +580,4 @@ Dynamic Island size = Größe der Dynamic Island
 Lock position = Position sperren
 Unlock position = Position entsperren
 Reset position = Position zurücksetzen
+Drop shadow = Schlagschatten

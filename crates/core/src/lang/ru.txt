@@ -579,3 +579,4 @@ Dynamic Island size = Размер динамического острова
 Lock position = Закрепить позицию
 Unlock position = Открепить позицию
 Reset position = Сбросить позицию
+Drop shadow = Тень

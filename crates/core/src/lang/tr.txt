@@ -582,3 +582,4 @@ Dynamic Island size = Dinamik Ada boyutu
 Lock position = Konumu kilitle
 Unlock position = Konum kilidini aç
 Reset position = Konumu sıfırla
+Drop shadow = Gölge

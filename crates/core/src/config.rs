@@ -179,6 +179,8 @@ pub struct Look {
     pub finish: GlassFinish,
     /// 0.05 (ultra-clear optical crystal) – 0.95 (nearly solid).
     pub tint: f32,
+    /// Soft drop shadow behind islands and panels (`false` by default for clean borderless glass).
+    pub shadow: bool,
     /// `#rrggbb`; empty follows the wallpaper.
     pub accent: String,
     pub font: String,
@@ -380,6 +382,7 @@ impl Default for Look {
             glass: Glass::Live,
             finish: GlassFinish::Prism,
             tint: 0.24,
+            shadow: false,
             accent: String::new(),
             font: String::new(),
             style: MotionStyle::Springy,
@@ -634,6 +637,8 @@ mod tests {
         assert_eq!(Config::parse("[look]\nfinish = \"brutalist\"\n").look.finish, GlassFinish::Brutalist);
         assert_eq!(Config::parse("[look]\nfinish = \"obsidian\"\n").look.finish, GlassFinish::Obsidian);
         assert_eq!(Config::parse("[look]\nfinish = \"prism\"\n").look.finish, GlassFinish::Prism);
+        assert!(!Config::default().look.shadow);
+        assert!(Config::parse("[look]\nshadow = true\n").look.shadow);
         assert_eq!(Config::parse("[look]\ntint = 0.18\nliquid_glass = false\n[bar]\nlayout = \"classic\"\n").look.tint, 0.18);
         assert_eq!(Config::parse("[bar]\nlayout = \"classic\"\n").bar.layout, BarLayout::Classic);
         assert_eq!(Config::parse("[look]\naccent = \"windows\"\n").look.accent, "windows");

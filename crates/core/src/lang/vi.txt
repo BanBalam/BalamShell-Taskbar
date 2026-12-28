@@ -583,3 +583,4 @@ Dynamic Island size = Kích thước đảo động
 Lock position = Khóa vị trí
 Unlock position = Mở khóa vị trí
 Reset position = Đặt lại vị trí
+Drop shadow = Đổ bóng

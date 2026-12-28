@@ -582,3 +582,4 @@ Dynamic Island size = 動態島大小
 Lock position = 鎖定位置
 Unlock position = 解鎖位置
 Reset position = 恢復預設位置
+Drop shadow = 陰影

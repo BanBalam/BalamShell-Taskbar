@@ -582,3 +582,4 @@ Dynamic Island size = ダイナミックアイランドのサイズ
 Lock position = 位置を固定
 Unlock position = 位置の固定を解除
 Reset position = 初期位置に戻す
+Drop shadow = ドロップシャドウ

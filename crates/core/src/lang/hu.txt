@@ -580,3 +580,4 @@ Dynamic Island size = Dinamikus sziget mérete
 Lock position = Pozíció zárolása
 Unlock position = Pozíció feloldása
 Reset position = Alapértelmezett pozíció
+Drop shadow = Árnyék
