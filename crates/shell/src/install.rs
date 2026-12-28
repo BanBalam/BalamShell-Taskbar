@@ -23,6 +23,7 @@ const RUN: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
 /// Task Manager's switch for it.
 const APPROVED: &str = r"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
 const REMOVE: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\BalamShell";
+const REMOVE_SETUP: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\BalamShell_is1";
 
 fn exe() -> PathBuf {
     std::env::current_exe().unwrap_or_default()
@@ -107,12 +108,16 @@ pub fn install() -> Done {
 /// After an update: *Installed apps* in Windows should show the version that is there now.
 pub fn refresh() {
     let to = home().join("balam-shell.exe");
-    if exe() != to || util::reg_text(HKEY_CURRENT_USER, REMOVE, "DisplayVersion").is_none() {
+    if exe() != to {
         return;
     }
     let size = to.metadata().map(|m| m.len() / 1024).unwrap_or(0) as u32;
-    let _ = util::reg_set_text(HKEY_CURRENT_USER, REMOVE, "DisplayVersion", env!("CARGO_PKG_VERSION"));
-    let _ = util::reg_set_u32(HKEY_CURRENT_USER, REMOVE, "EstimatedSize", size);
+    for key in [REMOVE, REMOVE_SETUP] {
+        if util::reg_text(HKEY_CURRENT_USER, key, "DisplayVersion").is_some() {
+            let _ = util::reg_set_text(HKEY_CURRENT_USER, key, "DisplayVersion", env!("CARGO_PKG_VERSION"));
+            let _ = util::reg_set_u32(HKEY_CURRENT_USER, key, "EstimatedSize", size);
+        }
+    }
 }
 
 /// Undo all of it. Settings and lists are deleted only when the user says so.

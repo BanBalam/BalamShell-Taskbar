@@ -3,14 +3,14 @@
 .SYNOPSIS
     Cleanly installs or updates Balam Shell from the latest GitHub Release.
 .DESCRIPTION
-    Downloads balam-shell.exe and SHA256SUMS.txt from BanBalam/balam-shell,
+    Downloads balam-shell.exe and SHA256SUMS.txt from BanBalam/BalamShell-Taskbar,
     verifies the SHA-256 digest, stops any running instance, replaces the
     installed binary in %LOCALAPPDATA%\Programs\BalamShell\ without touching
     your config.toml, deletes temporary files, and launches the updated shell.
 #>
 $ErrorActionPreference = 'Stop'
 
-$repo = 'BanBalam/balam-shell'
+$repo = 'BanBalam/BalamShell-Taskbar'
 $api = "https://api.github.com/repos/$repo/releases/latest"
 $tmp = Join-Path $env:TEMP ("balam-shell-update-" + [guid]::NewGuid().ToString('N'))
 

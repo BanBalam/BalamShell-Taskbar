@@ -5,7 +5,7 @@
 <p><strong>Liquid Glass native desktop shell for Windows 11, written in pure Rust.</strong></p>
 
 <p>
-  <a href="https://github.com/BanBalam/balam-shell/releases/latest"><img src="https://img.shields.io/github/v/release/BanBalam/balam-shell?style=flat-square&color=0ea5e9&label=Release" alt="Latest release"></a>
+  <a href="https://github.com/BanBalam/BalamShell-Taskbar/releases/latest"><img src="https://img.shields.io/github/v/release/BanBalam/BalamShell-Taskbar?style=flat-square&color=0ea5e9&label=Release" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/Windows%2011-x64-0284c7?style=flat-square" alt="Windows 11 x64">
   <img src="https://img.shields.io/badge/Rust-1.90%2B-10b981?style=flat-square" alt="Rust 1.90+">
   <img src="https://img.shields.io/badge/Binary-4.4%20MB-f59e0b?style=flat-square" alt="4.4 MB binary">
@@ -13,20 +13,20 @@
 </p>
 
 <p>
-  <a href="#quick-install--update"><strong>Install</strong></a> ·
+  <a href="#quick-install--update"><strong>Download Setup</strong></a> ·
   <a href="#gallery"><strong>Gallery</strong></a> ·
   <a href="#features"><strong>Features</strong></a> ·
   <a href="#configuration"><strong>Configuration</strong></a> ·
-  <a href="https://github.com/BanBalam/balam-shell/releases/download/v0.6.3/balam-shell-promo.mp4"><strong>Watch 1080p 60fps Video</strong></a>
+  <a href="https://github.com/BanBalam/BalamShell-Taskbar/releases/download/v0.6.3/balam-shell-promo.mp4"><strong>Watch 1080p 60fps Video</strong></a>
 </p>
 
 <br>
 
-<a href="https://github.com/BanBalam/balam-shell/releases/download/v0.6.3/balam-shell-promo.mp4">
+<a href="https://github.com/BanBalam/BalamShell-Taskbar/releases/download/v0.6.3/balam-shell-promo.mp4">
   <img src="docs/images/demo.webp" width="100%" alt="Balam Shell animated preview: Hybrid Liquid Glass desktop, top Dynamic Island notch, magnifying dock, multi-monitor window drag, and adaptive wallpapers">
 </a>
 
-<p><sub>Click the preview above to watch the full <strong>1080p 60fps launch video with audio</strong> (<a href="https://github.com/BanBalam/balam-shell/releases/download/v0.6.3/balam-shell-promo.mp4">balam-shell-promo.mp4</a>).</sub></p>
+<p><sub>Click the preview above to watch the full <strong>1080p 60fps launch video with audio</strong> (<a href="https://github.com/BanBalam/BalamShell-Taskbar/releases/download/v0.6.3/balam-shell-promo.mp4">balam-shell-promo.mp4</a>).</sub></p>
 
 </div>
 
@@ -81,19 +81,27 @@ No Electron. No WebView2. No background service. No per-frame CPU loops: the pro
 
 ## Quick Install & Update
 
-No Rust toolchain required. Works on **Windows 11 x64**.
+No Rust toolchain or administrator rights required. Works on **Windows 11 x64**.
 
-### One-Line Install or Clean Update (Recommended)
+### Windows Installer Setup (Recommended)
 
-Run in PowerShell to install fresh or cleanly update an existing copy. It downloads the latest release, verifies the **SHA-256** digest, replaces the old `.exe`, keeps your `config.toml` and pins, cleans up temporary files, and restarts Balam Shell automatically:
+1. Download **`BalamShell-Setup.exe`** from [**Latest Release**](https://github.com/BanBalam/BalamShell-Taskbar/releases/latest).
+2. Double-click **`BalamShell-Setup.exe`** and pick your preferred options in the setup wizard (English or Spanish):
+   - Theme (`Auto`, `Dark`, `Light`), Glass Finish (`Liquid Glass`, `Dichroic Prism`, `Obsidian`, `Neo-Brutalist`, `Classic`), and Layout (`Hybrid` or `Classic`).
+   - Start with Windows, replace the native taskbar (or leave it side-by-side to preview), and auto-hide when apps are maximized.
+3. Click **Install** -> **Finish**. Balam Shell installs cleanly into `%LOCALAPPDATA%\Programs\BalamShell\`, preserves existing settings when upgrading, and restores the Windows taskbar automatically if you ever uninstall from *Installed Apps*.
+
+### One-Line PowerShell Install or Clean Update
 
 ```powershell
-irm https://raw.githubusercontent.com/BanBalam/balam-shell/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/BanBalam/BalamShell-Taskbar/main/install.ps1 | iex
 ```
 
-### Manual Download from GitHub Releases
+Downloads the latest `balam-shell.exe`, verifies its **SHA-256** digest, replaces any older copy without touching `config.toml`, cleans up temporary files, and restarts Balam Shell automatically.
 
-Grab `balam-shell.exe` (and `SHA256SUMS.txt`) from [**Releases**](https://github.com/BanBalam/balam-shell/releases/latest):
+### Portable Manual Download
+
+Grab `balam-shell.exe` (and `SHA256SUMS.txt`) from [**Releases**](https://github.com/BanBalam/BalamShell-Taskbar/releases/latest):
 
 ```powershell
 # 1. Try safely alongside your normal Windows taskbar first (changes nothing)
@@ -102,8 +110,6 @@ Grab `balam-shell.exe` (and `SHA256SUMS.txt`) from [**Releases**](https://github
 # 2. Install cleanly into %LOCALAPPDATA%\Programs\BalamShell\
 .\balam-shell.exe --install
 ```
-
-Open **Settings > General** (click the top notch -> gear icon) to enable **Start with Windows** and **Replace the taskbar**.
 
 ### Updating Without Uninstalling
 
@@ -130,9 +136,10 @@ Open **Settings > General** (click the top notch -> gear icon) to enable **Start
 - **Top Dynamic Island Notch (`Island::Pill`):**
   - Attaches flush to `y = 0`, hides cleanly behind open apps, and expands on click into a tabbed drawer (**Music**, **Timer & Stopwatch**, **Clipboard Stash**, **To-do**, **Notifications** with *Clear everything*, and **Calendar**) with a bottom `^` collapse chevron.
   - Independent `70%` to `130%` size slider, custom horizontal placement, and optional **Combine with taskbar** mode.
-- **Four Native Glass Finishes (`look.finish`):**
-  - `prism`: 5-stop diagonal dichroic spectral rim with top specular catch-light.
+- **Five Native Glass Finishes (`look.finish`):**
   - `liquid`: ultra-clear monochrome glass (`tint` down to `0.05`) with crisp curved highlights.
+  - `prism`: 5-stop diagonal dichroic spectral rim with top specular catch-light.
+  - `obsidian`: deep matte charcoal-black pills with a crisp glass rim.
   - `brutalist`: 2px solid ink border and hard offset shadow.
   - `classic`: Smooth's original frosted glass.
 - **Hybrid Zoom Dock & Movable Islands:**
@@ -176,7 +183,7 @@ updates = false            # Opt-in update checks via Settings > About
 [look]
 theme = "auto"             # "auto" | "dark" | "light"
 glass = "live"             # "live" | "wallpaper" | "solid"
-finish = "liquid"          # "prism" | "liquid" | "brutalist" | "classic"
+finish = "liquid"          # "liquid" | "prism" | "obsidian" | "brutalist" | "classic"
 tint = 0.05                # 0.05 (crystal clear) .. 0.95 (solid)
 accent = ""                # "" (wallpaper) | "windows" | "#rrggbb"
 
@@ -213,8 +220,8 @@ Measured live on Windows 11 x64 with dual 1080p monitors:
 Requires **Rust (`>= 1.90`)** and **Visual Studio 2022 C++ Build Tools + Windows 11 SDK**.
 
 ```powershell
-git clone https://github.com/BanBalam/balam-shell.git
-cd balam-shell
+git clone https://github.com/BanBalam/BalamShell-Taskbar.git
+cd BalamShell-Taskbar
 
 cargo test --workspace --locked
 cargo clippy --workspace --all-targets --locked -- -D warnings

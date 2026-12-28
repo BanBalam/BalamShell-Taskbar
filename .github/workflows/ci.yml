@@ -35,3 +35,12 @@ jobs:
             "--remap-path-prefix=$pwd=/src"
           ) -join $sep
           cargo build --release --locked -p smooth-shell
+      - name: Build Windows Setup installer (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path $iscc)) { throw "Inno Setup 6 (ISCC.exe) not found on runner" }
+          $ver = (Select-String -Path Cargo.toml -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1).Matches.Groups[1].Value
+          & $iscc "/DMyAppVersion=$ver" installer\balam-shell.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-Item target\release\BalamShell-Setup.exe | Select-Object Name, Length

@@ -34,14 +34,22 @@ jobs:
             "--remap-path-prefix=$pwd=/src"
           ) -join $sep
           cargo build --release --locked -p smooth-shell
-          $bin = 'target\release\balam-shell.exe'
-          $hash = (Get-FileHash $bin -Algorithm SHA256).Hash.ToLowerInvariant()
-          "$hash  balam-shell.exe" | Set-Content -Path 'target\release\SHA256SUMS.txt' -Encoding ascii
+          $iscc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path $iscc)) { throw "Inno Setup 6 (ISCC.exe) not found on runner" }
+          $ver = (Select-String -Path Cargo.toml -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1).Matches.Groups[1].Value
+          & $iscc "/DMyAppVersion=$ver" installer\balam-shell.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $sums = foreach ($name in 'balam-shell.exe', 'BalamShell-Setup.exe') {
+            $hash = (Get-FileHash "target\release\$name" -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $name"
+          }
+          $sums | Set-Content -Path 'target\release\SHA256SUMS.txt' -Encoding ascii
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
           files: |
+            target/release/BalamShell-Setup.exe
             target/release/balam-shell.exe
             target/release/SHA256SUMS.txt

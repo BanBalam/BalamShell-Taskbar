@@ -649,4 +649,12 @@ mod tests {
         l.bar.reset_island(Island::Pill);
         assert!(l.bar.places.is_empty() && l.bar.locked.is_empty());
     }
+    #[test]
+    fn setup_wizard_toml_parses_cleanly() {
+        let toml = "[general]\r\nreplace_taskbar = false\r\nwelcomed = true\r\nupdates = true\r\n\r\n[look]\r\ntheme = \"dark\"\r\nglass = \"live\"\r\nfinish = \"liquid\"\r\ntint = 0.24\r\n\r\n[bar]\r\nlayout = \"hybrid\"\r\nnotch = true\r\nhide = \"covered\"\r\n";
+        let c = Config::parse(toml);
+        assert!(!c.general.replace_taskbar && c.general.welcomed && c.general.updates);
+        assert_eq!((c.look.theme, c.look.glass, c.look.finish), (Theme::Dark, Glass::Live, GlassFinish::Liquid));
+        assert_eq!((c.bar.layout, c.bar.notch, c.bar.hide), (BarLayout::Hybrid, true, Hide::Covered));
+    }
 }

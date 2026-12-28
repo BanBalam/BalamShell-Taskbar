@@ -17,5 +17,5 @@ Include:
 
 - Balam Shell runs at standard user integrity (never elevated). It cannot control or terminate elevated (Administrator) processes due to Windows UIPI.
 - Network requests (`WinHTTP`) enforce HTTPS only with bounded timeouts and response sizes.
-- Auto-updates are disabled by default (`updates = false`), restrict downloads to `BanBalam/balam-shell` GitHub Releases over HTTPS, and verify exact SHA-256 digests before swapping binaries.
+- Auto-updates are disabled by default (`updates = false`), restrict downloads to `BanBalam/BalamShell-Taskbar` GitHub Releases over HTTPS, and verify exact SHA-256 digests before swapping binaries.
 - Clipboard history skips entries marked as secret by password managers and restricts clickable links to `http://` and `https://`.

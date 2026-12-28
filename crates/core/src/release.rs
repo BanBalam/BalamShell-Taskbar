@@ -4,7 +4,7 @@ use serde_json::Value;
 use std::fmt;
 
 /// Where releases come from.
-pub const REPO: &str = "BanBalam/balam-shell";
+pub const REPO: &str = "BanBalam/BalamShell-Taskbar";
 /// The file of a release that is the program.
 const FILE: &str = "balam-shell.exe";
 /// Nothing this program has a reason to be bigger than.
@@ -155,12 +155,12 @@ mod tests {
 
     fn answer(change: impl Fn(&mut Value)) -> Option<Release> {
         let mut v = serde_json::json!({
-            "tag_name": "v0.3.0", "draft": false, "prerelease": false, "html_url": "https://github.com/BanBalam/balam-shell/releases/tag/v0.3.0",
+            "tag_name": "v0.3.0", "draft": false, "prerelease": false, "html_url": "https://github.com/BanBalam/BalamShell-Taskbar/releases/tag/v0.3.0",
             "body": "## New\r\n\r\n- **Updates** from the [program](https://x.y/z) itself,\r\n  with `notes`\r\n* Second\r\n\r\nThanks!\r\n",
             "assets": [{
                 "name": "balam-shell.exe", "size": 3000000, "digest": "sha256:BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD",
-                "url": "https://api.github.com/repos/BanBalam/balam-shell/releases/assets/1",
-                "browser_download_url": "https://github.com/BanBalam/balam-shell/releases/download/v0.3.0/balam-shell.exe",
+                "url": "https://api.github.com/repos/BanBalam/BalamShell-Taskbar/releases/assets/1",
+                "browser_download_url": "https://github.com/BanBalam/BalamShell-Taskbar/releases/download/v0.3.0/balam-shell.exe",
             }],
         });
         change(&mut v);
