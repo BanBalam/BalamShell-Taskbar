@@ -223,7 +223,7 @@ end;
 
 procedure WriteInitialConfig();
 var
-  ConfigDir, ThemeVal, FinishVal, LayoutVal, HideVal, ReplaceVal, NotchVal, Toml: String;
+  ConfigDir, ThemeVal, FinishVal, LayoutVal, HideVal, ReplaceVal, NotchVal, NL, Toml: String;
 begin
   if FileExists(ConfigFilePath()) then
     Exit;
@@ -268,22 +268,23 @@ begin
   ConfigDir := ExtractFileDir(ConfigFilePath());
   ForceDirectories(ConfigDir);
 
+  NL := Chr(13) + Chr(10);
   Toml :=
-    '[general]' + #13#10 +
-    'replace_taskbar = ' + ReplaceVal + #13#10 +
-    'welcomed = true' + #13#10 +
-    'updates = true' + #13#10 +
-    #13#10 +
-    '[look]' + #13#10 +
-    'theme = "' + ThemeVal + '"' + #13#10 +
-    'glass = "live"' + #13#10 +
-    'finish = "' + FinishVal + '"' + #13#10 +
-    'tint = 0.24' + #13#10 +
-    #13#10 +
-    '[bar]' + #13#10 +
-    'layout = "' + LayoutVal + '"' + #13#10 +
-    'notch = ' + NotchVal + #13#10 +
-    'hide = "' + HideVal + '"' + #13#10;
+    '[general]' + NL +
+    'replace_taskbar = ' + ReplaceVal + NL +
+    'welcomed = true' + NL +
+    'updates = true' + NL +
+    NL +
+    '[look]' + NL +
+    'theme = "' + ThemeVal + '"' + NL +
+    'glass = "live"' + NL +
+    'finish = "' + FinishVal + '"' + NL +
+    'tint = 0.24' + NL +
+    NL +
+    '[bar]' + NL +
+    'layout = "' + LayoutVal + '"' + NL +
+    'notch = ' + NotchVal + NL +
+    'hide = "' + HideVal + '"' + NL;
 
   SaveStringToFile(ConfigFilePath(), Toml, False);
 end;
